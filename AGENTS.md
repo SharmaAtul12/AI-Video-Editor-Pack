@@ -2,22 +2,24 @@
 
 > **Central Instructions for AI Agents**  
 > **Repository:** AI-VIDEO-EDITOR (AI Video Editor Pack)  
-> **Purpose:** Agent-independent video design skills library
+> **Purpose:** Distributable AI skills library for video design and storytelling
 
-This file provides instructions for all AI agents (Claude Desktop, Kiro, Antigravity, Codex, and others) operating in this workspace.
+This file provides instructions for all AI agents (Claude Desktop, Kiro, Antigravity, Codex, and others) operating with this skills library.
 
 ---
 
-## Core Philosophy
+## Repository Purpose
 
-**You are using a creative design skills library, not a local video rendering engine.**
+This is a **distributable AI Skills Library** containing 14 reusable creative skills for:
 
-This repository provides reusable creative intelligence for video design. Your role is to:
+- Video design and visual storytelling
+- Animation direction and character design
+- Scene composition and storyboarding
+- Mythology-inspired visual styles
+- HyperFrames HTML-to-video workflows
+- Launch video creation
 
-1. **Read and understand** the relevant skills from `skills/`
-2. **Apply creative direction** from the skills to plan videos
-3. **Delegate rendering** to available tools in your execution environment
-4. **Never assume** local FFmpeg, Kokoro, Whisper, or heavy processing dependencies exist
+**This is NOT a local video rendering engine.** It provides creative design knowledge that AI agents apply using their available tools and services.
 
 ---
 
@@ -25,99 +27,149 @@ This repository provides reusable creative intelligence for video design. Your r
 
 ```
 AI-VIDEO-EDITOR/
-├── skills/                  # Canonical source (DO NOT EDIT agent directories directly)
-├── .agents/skills/          # Skill discovery for Antigravity & Codex (synced)
-├── .claude/skills/          # Skill discovery for Claude Code (synced)
-├── .kiro/skills/            # Skill discovery for Kiro IDE (synced)
-├── scripts/                 # Maintenance utilities
-├── AGENTS.md                # This file
-└── README.md                # User-facing documentation
+│
+├── skills/                              # Canonical source (14 skills)
+│   ├── brag/
+│   ├── brag-slim/
+│   ├── hyperframes/
+│   ├── hyperframes-cli/
+│   ├── hyperframes-registry/
+│   ├── mythology-chibi-cartoon/
+│   ├── mythology-cinematic-cel/
+│   ├── mythology-cutout-puppets/
+│   ├── mythology-folk-scroll/
+│   ├── mythology-luminous-diorama/
+│   ├── mythology-painterly-storybook/
+│   ├── mythology-pixel-art/
+│   ├── reverse-any-video/
+│   └── style-sampling/
+│
+├── Antigravity ZIP Download/            # Antigravity bundle
+│   └── antigravity-skills.zip
+│
+├── Claude ZIP Download/                 # Claude.ai individual skills
+│   ├── brag.zip
+│   ├── brag-slim.zip
+│   ├── hyperframes.zip
+│   └── ... (14 individual skill ZIPs)
+│
+├── Claude Code ZIP Download/            # Claude Code bundle
+│   └── claude-code-skills.zip
+│
+├── Codex ZIP Download/                  # Codex bundle
+│   └── codex-skills.zip
+│
+├── Kiro ZIP Download/                   # Kiro bundle
+│   └── kiro-skills.zip
+│
+├── AGENTS.md                            # This file
+├── README.md                            # User-facing documentation
+├── skills-lock.json                     # Skill version tracking
+└── .gitignore
 ```
 
 ---
 
-## Skill Discovery & Usage
+## Canonical Source: `skills/`
 
-### 1. Canonical Source: `skills/`
+All 14 skills are defined in `skills/<skill-name>/SKILL.md`. This is the **only source of truth**.
 
-All skills are defined in `skills/<skill-name>/SKILL.md`. This is the **only** source of truth.
+**Important Rules:**
 
-**Never edit files in:**
-- `.agents/skills/`
-- `.claude/skills/`
-- `.kiro/skills/`
-
-These are synchronized copies for agent discovery. Edits must go in `skills/` and be synced via scripts.
-
-### 2. Reading Skills
-
-Before using any skill:
-
-1. **Read the complete `SKILL.md`** file for that skill
-2. Understand its creative direction, visual principles, and workflow
-3. Check what tools or services it requires
-4. Adapt the workflow to your available execution environment
-
-### 3. Available Skills (14 Total)
-
-#### **Mythology Visual Styles** (7 skills)
-Pure creative design specifications for Indian/Hindu mythology storytelling:
-
-- `mythology-folk-scroll` - Flat decorative scroll art, profile silhouettes, geometric borders
-- `mythology-cutout-puppets` - Bold 2D articulated puppets with thick outlines
-- `mythology-luminous-diorama` - 2.5D layered temple scenes with depth and focal lighting
-- `mythology-painterly-storybook` - Semi-realistic illustrated epic style
-- `mythology-cinematic-cel` - Heroic cel-shaded animation with dramatic cuts
-- `mythology-chibi-cartoon` - Minimal chibi characters for family storytelling
-- `mythology-pixel-art` - 16-bit retro sprite-based storytelling
-
-**Key trait:** These provide **design direction only**. They specify:
-- Visual aesthetics and color palettes
-- Character design principles
-- Animation grammar and motion rules
-- Composition and framing guidelines
-- Caption placement and typography
-- Music and sound design principles
-
-**They do NOT:**
-- Require local rendering engines
-- Mandate specific software installation
-- Assume FFmpeg, Python, or other dependencies
-
-**Your job:** Read the design spec, plan the video, and use **your available tools** to render.
-
-#### **HyperFrames Integration** (4 skills)
-Skills for the external HyperFrames service (HTML-to-video):
-
-- `hyperframes` - Core workflow and rendering contracts
-- `hyperframes-cli` - CLI command reference
-- `hyperframes-registry` - 450+ ready-made components and blocks
-- `reverse-any-video` - Frame-by-frame video reconstruction
-
-**Key trait:** These delegate to the **HyperFrames external service**. They don't require local heavy processing.
-
-#### **Creative Workflows** (3 skills)
-
-- `brag` - Launch video creation using HyperFrames
-- `brag-slim` - Lightweight launch videos with minimal dependencies
-- `style-sampling` - Creating episodes in proven video styles
+1. **Never delete the original 14 skills** from the `skills/` directory
+2. **All skill modifications** must happen inside `skills/` only
+3. **ZIP packages** are generated from the canonical skills — never edit ZIPs manually
+4. **Platform-specific structures** (`.agents/`, `.claude/`, `.kiro/`) exist only inside ZIP archives, NOT in the repository root
 
 ---
 
-## Critical Rules
+## Distribution Structure
+
+The repository provides five platform-specific download folders at the root level:
+
+### 1. Antigravity ZIP Download
+- **Package:** `antigravity-skills.zip`
+- **Structure:** `.agents/skills/` (14 skills)
+- **Installation:** Extract and copy `.agents/` to your project root
+
+### 2. Claude ZIP Download
+- **Packages:** 14 individual skill ZIPs
+- **Structure:** `<skill-name>/` at ZIP root
+- **Installation:** Upload individual ZIPs through Claude.ai Skills interface
+
+### 3. Claude Code ZIP Download
+- **Package:** `claude-code-skills.zip`
+- **Structure:** `.claude/skills/` (14 skills)
+- **Installation:** Extract and copy `.claude/` to your project root or global skills directory
+
+### 4. Codex ZIP Download
+- **Package:** `codex-skills.zip`
+- **Structure:** `.agents/skills/` (14 skills)
+- **Installation:** Extract and copy `.agents/` to your project root or Codex skills directory
+
+### 5. Kiro ZIP Download
+- **Package:** `kiro-skills.zip`
+- **Structure:** `.kiro/skills/` (14 skills)
+- **Installation:** Extract and copy `.kiro/` to your project root
+
+**Critical:** The platform-specific folder structures (`.agents/`, `.claude/`, `.kiro/`) exist only inside the ZIP archives. They are intentionally excluded from the public GitHub repository to keep it clean.
+
+---
+
+## Available Skills (14 Total)
+
+### Mythology Visual Styles (7 skills)
+Pure creative design specifications for Indian/Hindu mythology storytelling:
+
+- **mythology-folk-scroll** - Flat decorative scroll art, profile silhouettes, geometric borders
+- **mythology-cutout-puppets** - Bold 2D articulated puppets with thick outlines
+- **mythology-luminous-diorama** - 2.5D layered temple scenes with depth and focal lighting
+- **mythology-painterly-storybook** - Semi-realistic illustrated epic style
+- **mythology-cinematic-cel** - Heroic cel-shaded animation with dramatic cuts
+- **mythology-chibi-cartoon** - Minimal chibi characters for family storytelling
+- **mythology-pixel-art** - 16-bit retro sprite-based storytelling
+
+**Characteristics:**
+- Provide visual direction and design principles only
+- No dependency on specific software
+- Adaptable to any rendering pipeline
+- Focus on aesthetics, composition, storytelling
+
+### HyperFrames Integration (4 skills)
+Skills for the external HyperFrames service (HTML-to-video):
+
+- **hyperframes** - Core workflow and rendering contracts
+- **hyperframes-cli** - CLI command reference
+- **hyperframes-registry** - 450+ ready-made components and blocks
+- **reverse-any-video** - Frame-by-frame video reconstruction
+
+**Characteristics:**
+- Integrate with external HyperFrames service
+- Don't require local heavy processing
+- Provide specific workflow instructions
+
+### Creative Workflows (3 skills)
+
+- **brag** - Launch video creation using HyperFrames
+- **brag-slim** - Lightweight launch videos with minimal dependencies
+- **style-sampling** - Creating episodes in proven video styles
+
+---
+
+## Critical Rules for AI Agents
 
 ### Rule 1: Never Assume Local Engine Exists
 
 **DO NOT:**
 - Install or require FFmpeg, FFprobe, or yt-dlp
 - Install or require Python environments (Kokoro, Whisper, numpy, scipy)
-- Install or require Node.js rendering packages beyond what's needed for lightweight scripts
+- Install or require Node.js rendering packages beyond lightweight scripts
 - Download AI models or create local caches
 - Build local TTS or transcription pipelines
 - Create custom video rendering engines
 
 **DO:**
-- Use external services when available (e.g., HyperFrames for HTML-to-video)
+- Use external services when available (e.g., HyperFrames)
 - Delegate rendering to the user's existing tools or services
 - Focus on creative planning and design specification
 - Check what tools are actually available before promising outputs
@@ -126,7 +178,7 @@ Skills for the external HyperFrames service (HTML-to-video):
 
 When a user requests a video:
 
-1. **Understand the creative direction** - Read relevant mythology or design skills
+1. **Understand the creative direction** - Read relevant skill SKILL.md file(s) completely
 2. **Check your environment** - What rendering tools do you actually have access to?
 3. **Choose the right workflow:**
    - If HyperFrames is available → Use hyperframes skills
@@ -134,22 +186,7 @@ When a user requests a video:
    - If no rendering capability → Provide detailed design specification and storyboard
 4. **Be honest** - If you can't render, say so and provide the design instead
 
-### Rule 3: User Provides Key Inputs
-
-Expect the user to provide:
-
-- **Narration audio** (their own recording)
-- **Video topic** and creative requirements
-- **Reference images** or assets (optional)
-- **Rendering preferences** (which tools to use)
-
-**DO NOT** automatically:
-- Generate synthetic narration without asking
-- Download reference media without permission
-- Install heavy dependencies
-- Assume what the user wants
-
-### Rule 4: Preserve Creative Identity
+### Rule 3: Preserve Creative Identity
 
 The mythology skills contain detailed creative specifications developed with care. When using them:
 
@@ -158,18 +195,22 @@ The mythology skills contain detailed creative specifications developed with car
 - **Preserve cultural context** - Don't conflate different traditions or add stereotypes
 - **Keep the aesthetic** - Don't default to generic "Indian" visuals
 
-### Rule 5: Synchronization Protocol
+### Rule 4: Repository Structure Preservation
 
-If you need to modify or add skills:
+**NEVER:**
+- Delete or modify the original 14 skills in `skills/`
+- Recreate `.agents/`, `.claude/`, or `.kiro/` directories at the repository root
+- Manually edit ZIP packages in download folders
+- Introduce unnecessary folders or duplicate skill copies
+- Install heavy media-processing dependencies (FFmpeg, Python video stacks, AI models)
 
-1. **Edit only in `skills/`** - Never edit agent-specific directories directly
-2. **Maintain YAML frontmatter** - Each SKILL.md needs proper `name` and `description`
-3. **Run sync after changes:**
-   - macOS/Linux: `bash scripts/sync-skills.sh`
-   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-skills.ps1`
-4. **Validate changes:** `node scripts/validate-skills.mjs`
+**ALWAYS:**
+- Treat `skills/` as the single source of truth
+- Understand that ZIP packages are generated distributions, not working directories
+- Keep the repository lightweight and focused on distributing creative AI skills
+- Preserve platform-specific folder structures inside ZIP archives
 
-### Rule 6: Clear Communication
+### Rule 5: Clear Communication
 
 When working with users:
 
@@ -191,17 +232,8 @@ When working with users:
 1. Read `skills/mythology-folk-scroll/SKILL.md` completely
 2. Accept the user's audio file
 3. Extract or request transcript with timing
-4. Design the storyboard following folk-scroll principles:
-   - Flat decorative illustration style
-   - Profile silhouettes with geometric borders
-   - Midnight plum, indigo, vermilion, mustard palette
-   - Upper-sky caption placement
-   - Plucked-string musical direction
-5. Check your available rendering tools:
-   - **If you have image generation + compositor**: Create layered scenes and render
-   - **If you only have planning tools**: Provide detailed storyboard with visual specifications
-   - **If HyperFrames available**: Build HTML composition following the design
-6. Deliver what you can actually produce
+4. Design the storyboard following folk-scroll principles
+5. Check your available rendering tools and render accordingly, or provide design specification
 
 ### Example 2: Launch Video with HyperFrames
 
@@ -211,68 +243,39 @@ When working with users:
 
 1. Read `skills/brag/SKILL.md`
 2. Check if you have access to HyperFrames service
-3. If yes: Follow the brag workflow to create HTML composition
+3. If yes: Follow the brag workflow
 4. If no: Use `brag-slim` or explain limitation and offer design specification
-
-### Example 3: Style Analysis
-
-**User request:** "Analyze this reference video's style using reverse-any-video."
-
-**Your workflow:**
-
-1. Read `skills/reverse-any-video/SKILL.md`
-2. This skill requires HyperFrames Pro - check availability
-3. If available: Follow frame-by-frame reconstruction workflow
-4. If not: Offer manual style analysis and design documentation
 
 ---
 
-## Skill Types Reference
+## Maintenance (Local Only)
 
-### Type A: Pure Creative Design Skills
-**Examples:** All 7 mythology skills
+**Important:** Maintenance scripts are intentionally excluded from the public GitHub repository. They remain available locally for repository maintainers.
 
-**Characteristics:**
-- Provide visual direction and design principles
-- No dependency on specific software
-- Adaptable to any rendering pipeline
-- Focus on aesthetics, composition, storytelling
+### Local Scripts
 
-**Agent approach:**
-- Read for creative inspiration
-- Apply principles to your workflow
-- Adapt to available tools
-- Preserve design integrity
+The following scripts are available locally but not pushed to GitHub:
 
-### Type B: External Service Skills
-**Examples:** hyperframes, hyperframes-cli, hyperframes-registry, reverse-any-video, style-sampling
+- `scripts/sync-skills.ps1` - Sync skills to agent directories (Windows)
+- `scripts/sync-skills.sh` - Sync skills to agent directories (macOS/Linux)
+- `scripts/validate-skills.mjs` - Validate skill structure
+- `scripts/build-distributions.ps1` - Build all distribution packages
 
-**Characteristics:**
-- Integrate with external services (HyperFrames)
-- Don't require local heavy processing
-- May require service access/subscription
-- Provide specific workflow instructions
+### Rebuilding Distribution Packages
 
-**Agent approach:**
-- Check service availability first
-- Follow integration instructions
-- Handle authentication/access
-- Respect service limitations
+After modifying skills in `skills/`, regenerate all ZIP packages:
 
-### Type C: Lightweight Workflow Skills
-**Examples:** brag, brag-slim
+**Windows (PowerShell):**
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-distributions.ps1
+```
 
-**Characteristics:**
-- Provide workflow orchestration
-- May delegate to other skills or services
-- Minimal local dependencies
-- Focus on coordination and planning
+**Clean build (removes existing packages first):**
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-distributions.ps1 -Clean
+```
 
-**Agent approach:**
-- Read dependencies
-- Check tool availability
-- Coordinate between skills
-- Adapt workflow as needed
+This regenerates all 18 ZIP packages in the five platform-specific download folders at the repository root.
 
 ---
 
@@ -289,29 +292,20 @@ When delivering video work:
 
 ---
 
-## Troubleshooting
+## Adding New Skills
 
-### "Skill X requires tool Y which I don't have"
+If adding new skills:
 
-**Solution:** 
-- Provide the design specification instead of rendered output
-- Offer alternative workflows with available tools
-- Be transparent with the user about limitations
-
-### "User wants local rendering but I have no rendering engine"
-
-**Solution:**
-- Explain that this is a design library, not a rendering engine
-- Provide comprehensive storyboard and asset specifications
-- Suggest external tools or services the user can use
-- Offer to integrate with tools they provide
-
-### "Synced skills are out of date"
-
-**Solution:**
-- Run the appropriate sync script for the platform
-- Validate with `node scripts/validate-skills.mjs`
-- Check git status to understand what changed
+1. Create in `skills/<name>/SKILL.md` with proper frontmatter:
+   ```yaml
+   ---
+   name: skill-name
+   description: Brief description
+   ---
+   ```
+2. Run local build script to regenerate ZIP packages
+3. Update README.md to document the new skill
+4. Update skills-lock.json if version tracking is needed
 
 ---
 
@@ -330,25 +324,4 @@ Before starting any video project:
 
 ---
 
-## Questions & Extensions
-
-**Adding new skills?**
-- Create in `skills/<name>/SKILL.md` with proper frontmatter
-- Run sync scripts to propagate
-- Validate structure
-- Document in README.md
-
-**Modifying existing skills?**
-- Edit canonical `skills/<name>/SKILL.md` only
-- Sync to agent directories
-- Validate changes
-- Test with actual use cases
-
-**Reporting issues?**
-- Check if it's a design skill issue or rendering limitation
-- Distinguish between skill content and execution environment
-- Provide context: which agent, which skill, what was attempted
-
----
-
-**Remember:** This is a creative intelligence library. Your job is to understand, adapt, and apply design knowledge - not to be a video rendering engine.
+**Remember:** This is a creative intelligence library for AI agents. Your job is to understand, adapt, and apply design knowledge using your available tools — not to be a video rendering engine.

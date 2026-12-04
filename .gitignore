@@ -1,7 +1,14 @@
-# Synced Agent Discovery Directories (generated from canonical ./skills/ via scripts/sync-skills.*)
-.agents/skills/
-.claude/skills/
-.kiro/skills/
+# Local maintenance scripts (not included in public GitHub repository)
+/scripts/
+
+# Platform-specific agent discovery directories (not needed in public repo)
+# The ZIP packages in download folders contain these structures
+.agents/
+.claude/
+.kiro/
+
+# Distribution ZIP packages are INCLUDED
+# Located in platform-specific download folders at repository root
 
 # Virtual Environments & Python
 venv/
