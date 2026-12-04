@@ -1,3 +1,8 @@
+# Synced Agent Discovery Directories (generated from canonical ./skills/ via scripts/sync-skills.*)
+.agents/skills/
+.claude/skills/
+.kiro/skills/
+
 # Virtual Environments & Python
 venv/
 .venv/

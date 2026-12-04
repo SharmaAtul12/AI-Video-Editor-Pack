@@ -1,12 +1,5 @@
 {
   "skills": {
-    "anidoodle": {
-      "commit": "4ae27d2c281fcfd01bce87ab13dc5ad4df81a795",
-      "computedHash": "c21f84b51da3a2f853352df3641c0b9f67381fe8507e1530799e36f54200e863",
-      "skillPath": "skills/anidoodle/SKILL.md",
-      "source": "alexgreensh/anidoodle",
-      "sourceType": "github"
-    },
     "brag": {
       "commit": "06379432a9243c951dfcc051153be18d2d261044",
       "computedHash": "031ed3d7176bd3808b031595bd2d5b46072375b54a23a78c02e5cdc137191c90",
@@ -19,13 +12,6 @@
       "computedHash": "dfdaf2ec5dd2f10efbb169350b228b58fb5cab03d2f2079e26cbbba5e0fea0e7",
       "skillPath": "skills/brag-slim/SKILL.md",
       "source": "latent-spaces/brag",
-      "sourceType": "github"
-    },
-    "huashu-art-motion": {
-      "commit": "9febcecee7e146cc2785beead188a5ae0e21eb65",
-      "computedHash": "63aeef6c951597de595992f405428e6a8e9297716c9ae203dfbee45b9e0c5af8",
-      "skillPath": "SKILL.md",
-      "source": "alchaincyf/huashu-art-motion",
       "sourceType": "github"
     },
     "hyperframes": {
@@ -46,13 +32,6 @@
       "commit": "15fdd4225cb30f691b3289c6daf729fe6f20f7c6",
       "computedHash": "8d9e1402bb396199a727c7bc7507f4fdfea099d082ef0049e1a259545ce98f1f",
       "skillPath": "skills/hyperframes-registry/SKILL.md",
-      "source": "heygen-com/hyperframes",
-      "sourceType": "github"
-    },
-    "media-use": {
-      "commit": "15fdd4225cb30f691b3289c6daf729fe6f20f7c6",
-      "computedHash": "9d50067ac53048384b97bdb6b12d478ef9f5c7bca2b1973456d75cf8ed5864ab",
-      "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
