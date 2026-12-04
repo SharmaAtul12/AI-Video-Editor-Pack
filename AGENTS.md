@@ -1,174 +1,354 @@
-# AGENTS.md — AI Video Editor Production Environment
+# AGENTS.md — AI Video Design Skills Library
 
-> **Central Instruction & Reference Document for Antigravity Sessions**  
-> **Workspace:** `C:\Content\Reels\AI-Video-Editor`  
-> **OS / Shell:** Windows (`win32 x64`), PowerShell & Git Bash
+> **Central Instructions for AI Agents**  
+> **Repository:** AI-VIDEO-EDITOR (AI Video Editor Pack)  
+> **Purpose:** Agent-independent video design skills library
 
-This file is the authoritative guide for all AI agents operating in this workspace. Every tool path, version, skill capability, and constraint documented here has been verified against the local environment. **Do not invent missing capabilities or assume unverified tools are installed.**
+This file provides instructions for all AI agents (Claude Desktop, Kiro, Antigravity, Codex, and others) operating in this workspace.
 
 ---
 
-## 1. Workspace Layout & Preservation Rules
+## Core Philosophy
 
-```text
-AI-Video-Editor\
-├── .agents\skills\           # 11 Antigravity-discovered skills (DO NOT overwrite)
-│   ├── anidoodle\            # Code-drawn 2D/3D stills, films, scores (32 styles)
-│   ├── brag\                 # Project/site -> HyperFrames launch video
-│   ├── brag-slim\            # Lean single-file launch video (no HyperFrames)
-│   ├── faceless-shorts\      # Original 6-style vertical Shorts pipeline
-│   ├── huashu-art-motion\    # 36+ art styles, 16+ recipes, 9 explainer grammars
-│   ├── hyperframes\          # Core HTML/GSAP-to-video contract & workflow
-│   ├── hyperframes-cli\      # HyperFrames CLI reference & recovery
-│   ├── hyperframes-registry\ # ~450 reusable HyperFrames blocks & components
-│   ├── media-use\            # Media resolution, audio mix, grades, TTS/STT
-│   ├── reverse-any-video\    # Frame-by-frame video recreation in HyperFrames
-│   └── style-sampling\       # Pro episode templates (Vox, Kurzgesagt, Fern, etc.)
-├── .gitignore                # Excludes models, venvs, secrets, temp frames, renders
-├── AGENTS.md                 # This file (central agent instructions)
-└── README.md                 # Human-readable project & setup documentation
+**You are using a creative design skills library, not a local video rendering engine.**
+
+This repository provides reusable creative intelligence for video design. Your role is to:
+
+1. **Read and understand** the relevant skills from `skills/`
+2. **Apply creative direction** from the skills to plan videos
+3. **Delegate rendering** to available tools in your execution environment
+4. **Never assume** local FFmpeg, Kokoro, Whisper, or heavy processing dependencies exist
+
+---
+
+## Repository Structure
+
+```
+AI-VIDEO-EDITOR/
+├── skills/                  # Canonical source (DO NOT EDIT agent directories directly)
+├── .agents/skills/          # Skill discovery for Antigravity & Codex (synced)
+├── .claude/skills/          # Skill discovery for Claude Code (synced)
+├── .kiro/skills/            # Skill discovery for Kiro IDE (synced)
+├── scripts/                 # Maintenance utilities
+├── AGENTS.md                # This file
+└── README.md                # User-facing documentation
 ```
 
-### Preservation & Organization Rules
-1. **Never modify or delete existing Reels:** Any finished `Reel-N/` or `projects/<slug>/` directories must remain untouched unless the user explicitly asks to edit a specific file inside them.
-2. **Isolate new video projects:** Place new Reels or video projects in dedicated directories (e.g., `Reel-2/`, `projects/<slug>/`, `brag-output/`, or `~/faceless-shorts/<short-name>/` when following `faceless-shorts` defaults). Never scatter intermediate renders, frames, or temp audio in the workspace root.
-3. **Preserve `.agents/skills/`:** Never overwrite `faceless-shorts/` or any other installed skill directory when updating or adding skills.
-4. **No unsolicited installs or renders:** Do not install Remotion, Anidoodle's optional 373 MB acoustic sound pack, or other large optional models/packages without explicit user approval. Do not render or upload videos without following the target skill's approval gates.
+---
+
+## Skill Discovery & Usage
+
+### 1. Canonical Source: `skills/`
+
+All skills are defined in `skills/<skill-name>/SKILL.md`. This is the **only** source of truth.
+
+**Never edit files in:**
+- `.agents/skills/`
+- `.claude/skills/`
+- `.kiro/skills/`
+
+These are synchronized copies for agent discovery. Edits must go in `skills/` and be synced via scripts.
+
+### 2. Reading Skills
+
+Before using any skill:
+
+1. **Read the complete `SKILL.md`** file for that skill
+2. Understand its creative direction, visual principles, and workflow
+3. Check what tools or services it requires
+4. Adapt the workflow to your available execution environment
+
+### 3. Available Skills (14 Total)
+
+#### **Mythology Visual Styles** (7 skills)
+Pure creative design specifications for Indian/Hindu mythology storytelling:
+
+- `mythology-folk-scroll` - Flat decorative scroll art, profile silhouettes, geometric borders
+- `mythology-cutout-puppets` - Bold 2D articulated puppets with thick outlines
+- `mythology-luminous-diorama` - 2.5D layered temple scenes with depth and focal lighting
+- `mythology-painterly-storybook` - Semi-realistic illustrated epic style
+- `mythology-cinematic-cel` - Heroic cel-shaded animation with dramatic cuts
+- `mythology-chibi-cartoon` - Minimal chibi characters for family storytelling
+- `mythology-pixel-art` - 16-bit retro sprite-based storytelling
+
+**Key trait:** These provide **design direction only**. They specify:
+- Visual aesthetics and color palettes
+- Character design principles
+- Animation grammar and motion rules
+- Composition and framing guidelines
+- Caption placement and typography
+- Music and sound design principles
+
+**They do NOT:**
+- Require local rendering engines
+- Mandate specific software installation
+- Assume FFmpeg, Python, or other dependencies
+
+**Your job:** Read the design spec, plan the video, and use **your available tools** to render.
+
+#### **HyperFrames Integration** (4 skills)
+Skills for the external HyperFrames service (HTML-to-video):
+
+- `hyperframes` - Core workflow and rendering contracts
+- `hyperframes-cli` - CLI command reference
+- `hyperframes-registry` - 450+ ready-made components and blocks
+- `reverse-any-video` - Frame-by-frame video reconstruction
+
+**Key trait:** These delegate to the **HyperFrames external service**. They don't require local heavy processing.
+
+#### **Creative Workflows** (3 skills)
+
+- `brag` - Launch video creation using HyperFrames
+- `brag-slim` - Lightweight launch videos with minimal dependencies
+- `style-sampling` - Creating episodes in proven video styles
 
 ---
 
-## 2. Installed Skills Inventory (11 Skills)
+## Critical Rules
 
-All 11 skills reside in `.agents/skills/` and are automatically discovered by Antigravity. **Always read a skill's `SKILL.md` before using it.**
+### Rule 1: Never Assume Local Engine Exists
 
-| # | Skill | Purpose & Capabilities | Key Requirements / Notes |
-|---|---|---|---|
-| 1 | `faceless-shorts` | End-to-end narrated vertical Shorts/Reels/TikToks 100% in code: script, Kokoro TTS, `faster-whisper` word-synced captions, 6 visual styles (`deep-dive`, `night-file`, `inside-out`, `stick-story`, `paper-atlas`, `tall-tale`), procedural SFX/music, headless Chrome capture, FFmpeg MP4 render, optional Zapier YouTube upload. | Uses `~/.faceless-shorts/venv`, Node.js, Chrome, FFmpeg. All free, local, $0. |
-| 2 | `hyperframes` | HTML/CSS/GSAP-to-video engine: deterministic frame-by-frame seeking (`window.__timelines`), sub-compositions, Studio preview, layout/contrast `check`, snapshot QA, and MP4 rendering. | Needs Node.js 22.19+, FFmpeg, Chrome. CLI `0.10.10` invoked via `node .agents/skills/hyperframes/scripts/plugin-cli.mjs <cmd>`. |
-| 3 | `hyperframes-cli` | Complete CLI reference for HyperFrames: `init`, `capture`, `lint`, `check`, `snapshot`, `timeline` edits, `preview`, `render`, `doctor`, `history`, `memory`. | Companion to `hyperframes`. |
-| 4 | `hyperframes-registry` | ~450 ready-made editable HyperFrames blocks & components (transitions, overlays, lower thirds, kinetic type, UI/chat cards, charts, maps, 3D, camera moves). | Search offline with `catalog --query`; `add <name>` requires network. |
-| 5 | `media-use` | Media acquisition & processing for HyperFrames: music, SFX, images, logos, voiceover (`tts`), transcripts (`transcribe`), cutouts (`remove-background`), color grades (`media-treatment`), audio normalization. | Supports free local tools and optional HeyGen account/credits. |
-| 6 | `reverse-any-video` | Rebuilds an existing authorized video file frame-by-frame as an editable HyperFrames project (`reverse start`, `measure cuts`, `diff`). | Requires HyperFrames **Pro** plan (`npx hyperframes auth status`). |
-| 7 | `style-sampling` | Creates new episodes from 5 proven templates (`collage-explainer`, `finance-explainer`, `animated-science-explainer`, `3d-brand-explainer`, `3d-true-crime`). | Requires HyperFrames **Pro** plan (`templates pull`). |
-| 8 | `anidoodle` | Code-drawn stills, drawing timelapses, 2D/3D films, explainers, and interactive web art in 32 styles with code-composed scores, SFX, and narration. | Scaffolds per-project (`esbuild`, `three`, `playwright-core`, `typescript`). Optional `remotion` & 373 MB sound pack **not** installed. |
-| 9 | `huashu-art-motion` | Artistic animation & explainer synthesis: 36+ implemented art styles, 16+ research recipes, 9 explainer motion grammars, storyboard linter (`storyboard_lint.py`), `qa.py`, and anti-PPT `film_gate.py`/`deliver.py`. | Uses `uv`, Python, FFmpeg, Playwright (`uv run --with playwright ...`). Playwright Chromium downloads on first render if not present. |
-| 10 | `brag` | Turns the current project codebase or website into a 15–25s launch video using HyperFrames, with `--tone`, `--format`, `--duration`, and opt-in `--voice` (Kokoro via HyperFrames). | Delegates to `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`. |
-| 11 | `brag-slim` | Lean single-file launch video generator for a project directory or live URL, built using tools already on the machine without HyperFrames or bundled assets. | Uses FFmpeg and headless Chrome directly. |
+**DO NOT:**
+- Install or require FFmpeg, FFprobe, or yt-dlp
+- Install or require Python environments (Kokoro, Whisper, numpy, scipy)
+- Install or require Node.js rendering packages beyond what's needed for lightweight scripts
+- Download AI models or create local caches
+- Build local TTS or transcription pipelines
+- Create custom video rendering engines
 
----
+**DO:**
+- Use external services when available (e.g., HyperFrames for HTML-to-video)
+- Delegate rendering to the user's existing tools or services
+- Focus on creative planning and design specification
+- Check what tools are actually available before promising outputs
 
-## 3. When to Use Each Skill (Video-Type Routing)
+### Rule 2: Skill Selection Based on Available Tools
 
-- **Narrated "What if…?" / Science / True Crime / History / Survival / Storytime Vertical Shorts (9:16, $0 local):**  
-  Use **`faceless-shorts`**. Best when you want fast, repeatable vertical Reels with automatic Kokoro voice + Whisper word-level yellow-highlight captions.
-- **Launch Videos / Product Promos / UI Showcases / Branded Motion Graphics:**  
-  Use **`brag`** (for full HyperFrames composition + registry blocks) or **`brag-slim`** (for a lean, single-file build).
-- **Custom HTML/CSS/GSAP Animations, Data/Chart Videos, Interactive Studio Previews, or Multi-Scene Timelines:**  
-  Use **`hyperframes`** + **`hyperframes-cli`** + **`hyperframes-registry`** + **`media-use`**.
-- **Hand-Drawn / Artistic / Painterly / Timelapse Illustrations & Scored Short Films (32 styles, pure code):**  
-  Use **`anidoodle`**.
-- **Fine-Art Style Replication, Long-Scroll Style Journeys, or Parameterized Explainer Grammars (Vox / Kurzgesagt / 3b1b / Whiteboard / Finance):**  
-  Use **`huashu-art-motion`**.
-- **Recreating an Existing Reference Video Frame-by-Frame:**  
-  Use **`reverse-any-video`** (if HyperFrames Pro is active) or **`huashu-art-motion`** (mechanism extraction).
-- **Making a New Episode in a Proven Channel Style (Vox, Kurzgesagt, Fern, 小Lin说):**  
-  Use **`style-sampling`** (requires HyperFrames Pro).
+When a user requests a video:
 
----
+1. **Understand the creative direction** - Read relevant mythology or design skills
+2. **Check your environment** - What rendering tools do you actually have access to?
+3. **Choose the right workflow:**
+   - If HyperFrames is available → Use hyperframes skills
+   - If the user has specific tools → Adapt the design to those tools
+   - If no rendering capability → Provide detailed design specification and storyboard
+4. **Be honest** - If you can't render, say so and provide the design instead
 
-## 4. Core Tools, Paths & Hardware Limitations
+### Rule 3: User Provides Key Inputs
 
-### Verified Installed Tools & Paths
+Expect the user to provide:
 
-| Tool | Verified Version / Details | Path / Invocation |
-|---|---|---|
-| **Node.js / npm / npx** | `v24.22.1` / `11.12.0` / `11.12.0` | System PATH (`node`, `npm`, `npx`) |
-| **Python (System)** | `3.13.3` | System PATH (`python`) |
-| **Faceless Shorts Python Venv** | `numpy`, `scipy`, `kokoro-onnx`, `faster-whisper` (`small.en` cached locally) | `%USERPROFILE%\.faceless-shorts\venv\Scripts\python.exe` (or `bash .agents/skills/faceless-shorts/scripts/py`) |
-| **uv** | Package & tool runner | `%USERPROFILE%\.local\bin\uv.exe` |
-| **FFmpeg & FFprobe** | `9.1-full_build-www.gyan.dev` | System PATH (`ffmpeg`, `ffprobe`) |
-| **Google Chrome** | System browser | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
-| **yt-dlp** | `2026.11.23` | `%USERPROFILE%\.local\bin\yt-dlp.exe` (`yt-dlp`) |
-| **HyperFrames CLI** | `0.10.10` (via `npx` cache) | `node .agents/skills/hyperframes/scripts/plugin-cli.mjs <command>` |
-| **Playwright (Python)** | Cached via `uv` (`uv run --with playwright ...`) | Chromium browser binary not pre-downloaded (~150–300 MB on first `huashu-art-motion` / `anidoodle` render) |
+- **Narration audio** (their own recording)
+- **Video topic** and creative requirements
+- **Reference images** or assets (optional)
+- **Rendering preferences** (which tools to use)
 
-### Key Commands
-- **FFmpeg / FFprobe health:** `ffmpeg -version` / `ffprobe -version`
-- **yt-dlp download (authorized media only):** `yt-dlp -f "bv*+ba/b" --merge-output-format mp4 "<url>"` (or `-x --audio-format wav` for audio)
-- **Kokoro TTS & Whisper (`faceless-shorts`):**
-  - Voiceover: `& "$env:USERPROFILE\.faceless-shorts\venv\Scripts\python.exe" .agents\skills\faceless-shorts\scripts\voice.py <project_dir>`
-  - Word timings: `& "$env:USERPROFILE\.faceless-shorts\venv\Scripts\python.exe" .agents\skills\faceless-shorts\scripts\words.py <project_dir>`
-- **HyperFrames CLI:**
-  - `node .agents/skills/hyperframes/scripts/plugin-cli.mjs doctor --json`
-  - `node .agents/skills/hyperframes/scripts/plugin-cli.mjs check --json`
-  - `node .agents/skills/hyperframes/scripts/plugin-cli.mjs render --quality delivery -o out.mp4`
+**DO NOT** automatically:
+- Generate synthetic narration without asking
+- Download reference media without permission
+- Install heavy dependencies
+- Assume what the user wants
 
-### Hardware Limitations (Critical)
-- **CPU:** 4 cores (`Intel Core i3-10110U @ 2.10 GHz`)
-- **RAM:** **7.8 GB total** (`~0.8 GB` available during audit — `hyperframes doctor` flagged `Memory: ok=false`).
-  - **Rule:** Close heavy background applications before rendering. Use draft/lower-resolution previews (`--quality draft`, or `SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24` for 3D `faceless-shorts` if no GPU acceleration) when iterating, and only run final full-resolution renders when memory is free.
-- **Disk:** `17.7 GB` free at audit time. Clean temporary frame caches (`hyperframes clean` or `work/` folders) after delivering final MP4s.
+### Rule 4: Preserve Creative Identity
 
----
+The mythology skills contain detailed creative specifications developed with care. When using them:
 
-## 5. Engine Decision Guide
+- **Respect the design principles** - Don't dilute or oversimplify
+- **Maintain visual identity** - Follow color palettes, character design rules, composition guidelines
+- **Preserve cultural context** - Don't conflate different traditions or add stereotypes
+- **Keep the aesthetic** - Don't default to generic "Indian" visuals
 
-| Video Style / Goal | Recommended Engine | Why |
-|---|---|---|
-| Vertical 9:16 narrated Shorts (`deep-dive`, `night-file`, `inside-out`, `stick-story`, `paper-atlas`, `tall-tale`) | **Faceless Shorts** | Purpose-built 9:16 templates, automatic Kokoro + Whisper word-highlight captions, zero setup. |
-| Product launches, SaaS demos, UI/code animations, kinetic typography, data charts | **HyperFrames** (or **Brag**) | Declarative HTML/CSS/GSAP timelines, 450+ registry blocks, Studio preview, deterministic frame seeking. |
-| Hand-drawn / painterly illustrations, drawing timelapses, 32 bespoke art styles with procedural scores | **Anidoodle** | Pure-code canvas/Three.js mark-making engine with built-in music composition and frame-accurate determinism. |
-| Fine-art style transfers, long-scroll style journeys, Vox/3b1b/Whiteboard/Finance explainer grammars | **Huashu Art Motion** | 36+ art styles + 9 explainer grammars + strict `storyboard_lint.py` and `film_gate.py` anti-PPT QA. |
-| Quick, zero-dependency launch video from a codebase or URL | **Brag Slim** | Single-file approach using only FFmpeg and headless Chrome. |
-| **Remotion** | *Not installed* | Explicitly excluded at this stage; do not install unless requested. |
+### Rule 5: Synchronization Protocol
+
+If you need to modify or add skills:
+
+1. **Edit only in `skills/`** - Never edit agent-specific directories directly
+2. **Maintain YAML frontmatter** - Each SKILL.md needs proper `name` and `description`
+3. **Run sync after changes:**
+   - macOS/Linux: `bash scripts/sync-skills.sh`
+   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\sync-skills.ps1`
+4. **Validate changes:** `node scripts/validate-skills.mjs`
+
+### Rule 6: Clear Communication
+
+When working with users:
+
+- **Be transparent** about what you can and cannot do
+- **Explain your rendering approach** - Which tools will you use?
+- **Don't promise local rendering** if you don't have the tools
+- **Clarify skill purpose** - Is it design direction or executable workflow?
 
 ---
 
-## 6. Complete Production Workflow
+## Workflow Examples
 
-1. **Research & Intake:** Clarify topic, target platform/aspect ratio (`9:16`, `16:9`, `1:1`), duration, style, and voice mode. Verify facts/sources.
-2. **Reference Media (Authorized Only):** Use `yt-dlp` for authorized reference video/audio downloads, or `media-use` (`resolve`) for HyperFrames assets/logos.
-3. **Scripting & Storyboarding:**
-   - Write natural spoken narration (for `faceless-shorts`, split sentences into 1.5–3.5s visual cuts in `script.json`).
-   - For `huashu-art-motion`, write `镜头表.md` and pass `storyboard_lint.py`.
-   - For `hyperframes` / `brag`, write the plan/brief before coding scenes.
-4. **Voiceover Generation:**
-   - Local free AI voice: Kokoro TTS (`kokoro-onnx` in `~/.faceless-shorts/venv` via `voice.py`, or `brag --voice`).
-   - User-recorded audio: Place `.m4a`/`.wav` and run `words.py --audio` or Whisper transcription.
-5. **Transcription & Word-Level Caption Sync:**
-   - Run `faster-whisper` (`small.en` in `~/.faceless-shorts/venv`) via `words.py` to generate exact word timestamps for caption placement and visual cues.
-6. **Animation & Composition:**
-   - Build scenes in the chosen engine (`faceless-shorts`, `hyperframes`, `anidoodle`, or `huashu-art-motion`).
-   - Ensure all timed visuals stay deterministic (function of frame/time, no unseeded `Math.random()` or wall-clock timers).
-7. **Audio Mixing & Subtitles:**
-   - Mix voiceover, background music bed, and subtle SFX (voice clear over music; normalize loudness; duck music under speech).
-   - Keep captions inside platform safe zones (for `9:16` Shorts/Reels: keep readable text between ~13%–80% height and clear of the right-hand UI buttons).
-8. **QA & Final MP4 Rendering:**
-   - Inspect contact sheets / snapshots (`capture.mjs sheet`, `hyperframes snapshot`, `qa.py` / `film_gate.py`) before full render.
-   - Render final MP4 (`H.264` `libx264`, `yuv420p`, `AAC` audio, `+faststart` for web/mobile sharing) and verify duration, resolution, and A/V sync with `ffprobe`.
+### Example 1: Mythology Video with User Narration
+
+**User request:** "Create a mythology-folk-scroll video about the Ramayana using my audio recording."
+
+**Your workflow:**
+
+1. Read `skills/mythology-folk-scroll/SKILL.md` completely
+2. Accept the user's audio file
+3. Extract or request transcript with timing
+4. Design the storyboard following folk-scroll principles:
+   - Flat decorative illustration style
+   - Profile silhouettes with geometric borders
+   - Midnight plum, indigo, vermilion, mustard palette
+   - Upper-sky caption placement
+   - Plucked-string musical direction
+5. Check your available rendering tools:
+   - **If you have image generation + compositor**: Create layered scenes and render
+   - **If you only have planning tools**: Provide detailed storyboard with visual specifications
+   - **If HyperFrames available**: Build HTML composition following the design
+6. Deliver what you can actually produce
+
+### Example 2: Launch Video with HyperFrames
+
+**User request:** "Make a launch video for my SaaS app using /brag."
+
+**Your workflow:**
+
+1. Read `skills/brag/SKILL.md`
+2. Check if you have access to HyperFrames service
+3. If yes: Follow the brag workflow to create HTML composition
+4. If no: Use `brag-slim` or explain limitation and offer design specification
+
+### Example 3: Style Analysis
+
+**User request:** "Analyze this reference video's style using reverse-any-video."
+
+**Your workflow:**
+
+1. Read `skills/reverse-any-video/SKILL.md`
+2. This skill requires HyperFrames Pro - check availability
+3. If available: Follow frame-by-frame reconstruction workflow
+4. If not: Offer manual style analysis and design documentation
 
 ---
 
-## 7. Skill Interoperability & Concurrency Rules
+## Skill Types Reference
 
-### How Skills Work Together
-- **`brag` → HyperFrames stack:** `brag` automatically orchestrates `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, and `media-use` (plus Kokoro when `--voice` is set).
-- **Shared Audio/Transcript Pipeline:** Voiceovers (`kokoro-onnx`) and word-level transcripts (`faster-whisper` `small.en`) produced in `~/.faceless-shorts/venv` can be used as audio + timing inputs for **HyperFrames**, **Anidoodle**, or **Huashu Art Motion** projects, avoiding duplicate global installs.
-- **Reference Acquisition:** `yt-dlp` downloads authorized reference clips/audio -> FFmpeg extracts frames or audio -> `reverse-any-video` or `huashu-art-motion` analyzes structure.
+### Type A: Pure Creative Design Skills
+**Examples:** All 7 mythology skills
 
-### What Must NOT Run Simultaneously
-1. **Never run multiple headless browser renders concurrently:** Do not run `faceless-shorts` (`capture.mjs`), `hyperframes render/check/snapshot`, `anidoodle` (`render.mjs`), or `huashu-art-motion` (`render.py`) at the same time. On **7.8 GB RAM**, concurrent Chromium + FFmpeg processes will cause OOM failures or severe swapping.
-2. **Never run concurrent FFmpeg encodes:** Run video encoding/muxing jobs sequentially.
-3. **Never run concurrent HyperFrames project writes:** Do not run `hyperframes timeline`, `hyperframes add`, or `hyperframes render` in parallel on the same project directory (they mutate shared HTML/timeline state and `.hyperframes/` history).
-4. **Never run concurrent package installs in the same environment:** Avoid parallel `npm install` or `uv` installs targeting the same project or cache.
+**Characteristics:**
+- Provide visual direction and design principles
+- No dependency on specific software
+- Adaptable to any rendering pipeline
+- Focus on aesthetics, composition, storytelling
+
+**Agent approach:**
+- Read for creative inspiration
+- Apply principles to your workflow
+- Adapt to available tools
+- Preserve design integrity
+
+### Type B: External Service Skills
+**Examples:** hyperframes, hyperframes-cli, hyperframes-registry, reverse-any-video, style-sampling
+
+**Characteristics:**
+- Integrate with external services (HyperFrames)
+- Don't require local heavy processing
+- May require service access/subscription
+- Provide specific workflow instructions
+
+**Agent approach:**
+- Check service availability first
+- Follow integration instructions
+- Handle authentication/access
+- Respect service limitations
+
+### Type C: Lightweight Workflow Skills
+**Examples:** brag, brag-slim
+
+**Characteristics:**
+- Provide workflow orchestration
+- May delegate to other skills or services
+- Minimal local dependencies
+- Focus on coordination and planning
+
+**Agent approach:**
+- Read dependencies
+- Check tool availability
+- Coordinate between skills
+- Adapt workflow as needed
 
 ---
 
-## 8. Output Standards
+## Quality Standards
 
-- **Container & Codecs:** `.mp4` with `libx264` (`yuv420p`, `-movflags +faststart`) and `aac` audio (`160k`+ for delivery).
-- **Standard Resolutions & Frame Rate:**
-  - Vertical (Reels / Shorts / TikTok): `1080×1920` (`9:16`), `30 fps`
-  - Landscape (YouTube / Launch): `1920×1080` (`16:9`), `30 fps`
-  - Square (Feed): `1080×1080` (`1:1`), `30 fps`
-- **Verification Gate:** Never deliver an MP4 without checking `ffprobe` metadata (duration, dimensions, audio stream) and visually inspecting key frames or a contact sheet.
+When delivering video work:
+
+1. **Storyboard first** - Always plan before rendering
+2. **Visual consistency** - Follow skill specifications
+3. **Caption quality** - Proper timing, readability, safe zones
+4. **Audio quality** - Clear narration, appropriate music levels
+5. **Technical validation** - Check output format, duration, resolution
+6. **Honest limitations** - Clearly state what you can't verify
+
+---
+
+## Troubleshooting
+
+### "Skill X requires tool Y which I don't have"
+
+**Solution:** 
+- Provide the design specification instead of rendered output
+- Offer alternative workflows with available tools
+- Be transparent with the user about limitations
+
+### "User wants local rendering but I have no rendering engine"
+
+**Solution:**
+- Explain that this is a design library, not a rendering engine
+- Provide comprehensive storyboard and asset specifications
+- Suggest external tools or services the user can use
+- Offer to integrate with tools they provide
+
+### "Synced skills are out of date"
+
+**Solution:**
+- Run the appropriate sync script for the platform
+- Validate with `node scripts/validate-skills.mjs`
+- Check git status to understand what changed
+
+---
+
+## Final Checklist
+
+Before starting any video project:
+
+- [ ] Read the relevant skill SKILL.md file(s) completely
+- [ ] Understand what tools you actually have available
+- [ ] Check if the user has provided required inputs (narration, etc.)
+- [ ] Be clear about what you can and cannot deliver
+- [ ] Plan the approach before starting execution
+- [ ] Preserve the creative identity of design skills
+- [ ] Validate outputs when possible
+- [ ] Document limitations honestly
+
+---
+
+## Questions & Extensions
+
+**Adding new skills?**
+- Create in `skills/<name>/SKILL.md` with proper frontmatter
+- Run sync scripts to propagate
+- Validate structure
+- Document in README.md
+
+**Modifying existing skills?**
+- Edit canonical `skills/<name>/SKILL.md` only
+- Sync to agent directories
+- Validate changes
+- Test with actual use cases
+
+**Reporting issues?**
+- Check if it's a design skill issue or rendering limitation
+- Distinguish between skill content and execution environment
+- Provide context: which agent, which skill, what was attempted
+
+---
+
+**Remember:** This is a creative intelligence library. Your job is to understand, adapt, and apply design knowledge - not to be a video rendering engine.
